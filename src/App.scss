@@ -46,6 +46,11 @@ $secondaryColor: #17243a;
   &.move-up {
     margin-top: -50px;
   }
+
+  @media($ltDesktop) {
+    height: auto;
+    min-height: calc(100vh - 50px);
+  }
 }
 
 .left-side, .right-side {
@@ -244,11 +249,23 @@ $secondaryColor: #17243a;
 
   @media($ltDesktop){
     width: 100%;
-    padding: 0 20px 0 20px;
-
-    @include image('toronto-bg', 'jpg', cover);
-    position: absolute;
-    opacity: 0.8;
+    height: auto;
+    min-height: calc(100vh - 50px);
+    justify-content: flex-start;
+    padding: 72px 24px 64px;
+    position: relative;
+    opacity: 1;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(23, 36, 58, 0.92) 0%,
+        rgba(23, 36, 58, 0.88) 45%,
+        rgba(12, 20, 34, 0.94) 100%
+      ),
+      url('./img/toronto-bg.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
   }
 
 
@@ -262,7 +279,8 @@ $secondaryColor: #17243a;
 
     @media($ltDesktop){
       color: white;
-      font-size: 30px;
+      font-size: 28px;
+      letter-spacing: 0.02em;
     }
 
     &::before {
@@ -273,6 +291,11 @@ $secondaryColor: #17243a;
       height: 5px;
       width: 200px;
       background-color: $mainColor;
+
+      @media($ltDesktop){
+        width: 72px;
+        margin-bottom: 14px;
+      }
     }
   }
 
@@ -283,23 +306,37 @@ $secondaryColor: #17243a;
     color: #525252;
 
     @media($ltDesktop){
-      color: white;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
     }
   }
 
   .about-me-text, .type-animation {
     @media($ltDesktop){
-      background: rgba(23, 36, 58, 0.45);
-      border-radius: 10px;
-      padding: 10px 0;
-      backdrop-filter: blur(2px);
-      padding: 10px 12px;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      backdrop-filter: none;
+      margin-top: 16px;
+      line-height: 1.55;
+      max-width: 34em;
     }
+  }
 
+  .type-animation {
+    @media($ltDesktop){
+      min-height: 3.2em;
+      color: $mainColor;
+      font-weight: 500;
+    }
   }
 
   .projects-section {
     margin-top: 20px;
+
+    @media($ltDesktop){
+      margin-top: 36px;
+    }
   }
 
   h4 {
@@ -310,6 +347,24 @@ $secondaryColor: #17243a;
 
     @media($ltDesktop){
       color: white;
+      font-family: "Noto Serif Display", serif, sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin: 0 0 18px;
+      position: relative;
+      line-height: 1.25;
+
+      &::before {
+        content: '';
+        border-radius: 5px;
+        margin-bottom: 12px;
+        display: block;
+        height: 4px;
+        width: 56px;
+        background-color: $mainColor;
+      }
     }
   }
 
@@ -320,50 +375,122 @@ $secondaryColor: #17243a;
     display: grid;
     gap: 10px;
 
+    @media($ltDesktop){
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
     li {
       border-radius: 10px;
       padding: 10px 0;
       backdrop-filter: blur(2px);
 
       @media($ltDesktop){
-        border-color: rgba(255, 255, 255, 0.35);
-        background: rgba(23, 36, 58, 0.45);
-        padding: 10px 12px;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+        padding: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       }
     }
   }
 
   .project-link {
-    display: inline-block;
+    display: block;
     color: #0d1b2f;
-    border-bottom: 2px solid $mainColor;
     font-weight: 700;
     text-decoration: none;
-    margin: 0 0 4px;
-    line-height: 2;
+    margin: 0;
+    line-height: 1.4;
 
     &:hover,
     &:focus {
-      border-bottom: 2px solid transparent;
-      transition: border-color .2s ease-in-out, color .2s ease-in-out;
+      .project-title {
+        border-bottom-color: transparent;
+      }
     }
 
     @media($ltDesktop){
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
       color: #fff;
+      padding: 16px 28px 16px 0;
+      position: relative;
+
+      &::after {
+        content: '→';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $mainColor;
+        font-size: 18px;
+        font-weight: 400;
+        transition: transform .2s ease-in-out;
+      }
 
       &:hover,
       &:focus {
         color: #fff;
+
+        .project-title {
+          color: $mainColor;
+          border-bottom-color: transparent;
+        }
+
+        &::after {
+          transform: translate(3px, -50%);
+        }
       }
     }
   }
 
-  .location {
-    margin-top: 45px;  
+  .project-title {
+    display: inline;
+    color: inherit;
+    border-bottom: 2px solid $mainColor;
+    line-height: 2;
+    transition: border-color .2s ease-in-out, color .2s ease-in-out;
 
     @media($ltDesktop){
+      border-bottom: none;
+      line-height: 1.35;
+      font-size: 16px;
+    }
+  }
+
+  .project-desc {
+    display: block;
+    font-weight: 400;
+    line-height: 1.45;
+    margin-top: 4px;
+    color: #525252;
+
+    @media($ltDesktop){
+      margin-top: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.72);
+      padding-right: 24px;
+    }
+  }
+
+  .location {
+    margin-top: 45px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    @media($ltDesktop){
+      margin-top: 40px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+
       svg {
         fill: white;
+        flex-shrink: 0;
       }
     }
   }

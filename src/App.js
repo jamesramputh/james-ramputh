@@ -20,7 +20,7 @@ const App = () => {
       <div className="right-side-2">
         <h3>About Me</h3>
 
-        <p className="about-me-text">I've been doing Front-End Web development for 8 years now.</p>
+        <p className="about-me-text">I've been doing Front-End Web development for 12 years now.</p>
 
         <TypeAnimation
           sequence={[
@@ -32,9 +32,9 @@ const App = () => {
           1500,
           `Languages & Frameworks: Next.js, Vue.js, AngularJS, Node.js, PHP`,
           1600,
-          `Tools: Webpack, NPM/Yarn, Apollo, Storybook, Jest`,
+          `Tools: NPM/Yarn/PNPM, Storybook, Jest, Playwright`,
           1500,
-          `Tools: Jenkins, Spinnaker, GitHub, Bitbucket, Jira, Figma`,
+          `Tools: Jenkins, Spinnaker, GitHub, Bitbucket, Jira, Amplitude, Datadog, Figma`,
           1600,
           `Tools: Cursor AI IDE`,
           1300,
@@ -64,9 +64,9 @@ const App = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                Ramputh Media
+                <span className="project-title">Ramputh Media</span>
+                <span className="project-desc">Real Estate Photography & Videography Services</span>
               </a>
-              <span>Real Estate Photography & Videography Services</span>
             </li>
             <li>
               <a
@@ -75,9 +75,9 @@ const App = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                Aisya & James - Wedding 2024
+                <span className="project-title">Aisya & James - Wedding 2024</span>
+                <span className="project-desc">Wedding microsite and digital event experience</span>
               </a>
-              <span>Wedding microsite and digital event experience</span>
             </li>
             <li>
               <a
@@ -86,14 +86,25 @@ const App = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                Doculyze
+                <span className="project-title">Doculyze</span>
+                <span className="project-desc">AI-powered contract risk analysis platform</span>
               </a>
-              <span>AI-powered contract risk analysis platform</span>
+            </li>
+            <li>
+              <a
+                className="project-link"
+                href="https://www.laochristianfellowship.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="project-title">Lao Christian Fellowship Church Website</span>
+                <span className="project-desc">Created and donated a website for a local church</span>
+              </a>
             </li>
           </ul>
         </div>
 
-        <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#202020" height="20px" width="20px" /> </p>
+        <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#202020" height="20px" width="20px" /></p>
 
           
       </div>
