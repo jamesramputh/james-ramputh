@@ -7,7 +7,7 @@
   justify-content: center;
   perspective: 980px;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   outline: none;
   pointer-events: auto;
@@ -31,6 +31,7 @@
   position: relative;
   width: 0;
   height: 0;
+  transform-origin: 0 0;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -39,6 +40,7 @@
   position: absolute;
   left: 0;
   top: 0;
+  transform-origin: 0 0;
   transform-style: preserve-3d;
   will-change: transform, opacity;
 }

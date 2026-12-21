@@ -36,6 +36,7 @@ const AUTO_ROTATE_Y = 0.12
 const DRAG_SENSITIVITY = 0.38
 const INERTIA_DECAY = 0.94
 const MIN_INERTIA = 0.02
+const TOUCH_DRAG_THRESHOLD = 10
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -98,7 +99,15 @@ const SkillCube = () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const rotation = { x: -18, y: 32 }
     const velocity = { x: 0, y: reduceMotion ? 0 : AUTO_ROTATE_Y }
-    const pointer = { dragging: false, lastX: 0, lastY: 0 }
+    const pointer = {
+      dragging: false,
+      pending: false,
+      isTouch: false,
+      lastX: 0,
+      lastY: 0,
+      startX: 0,
+      startY: 0,
+    }
     let frameId = 0
     let spacing = 96
 
@@ -195,13 +204,11 @@ const SkillCube = () => {
       frameId = window.requestAnimationFrame(tick)
     }
 
-    const onPointerDown = (event) => {
-      if (getScrollProgress() > 0.08) return
+    const beginDrag = (event) => {
       pointer.dragging = true
+      pointer.pending = false
       pointer.lastX = event.clientX
       pointer.lastY = event.clientY
-      velocity.x = 0
-      velocity.y = 0
       stage.classList.add('isDragging')
       try {
         stage.setPointerCapture(event.pointerId)
@@ -210,7 +217,41 @@ const SkillCube = () => {
       }
     }
 
+    const onPointerDown = (event) => {
+      if (getScrollProgress() > 0.08) return
+      pointer.isTouch = event.pointerType !== 'mouse'
+      pointer.startX = event.clientX
+      pointer.startY = event.clientY
+      pointer.lastX = event.clientX
+      pointer.lastY = event.clientY
+      velocity.x = 0
+      velocity.y = 0
+
+      if (pointer.isTouch) {
+        pointer.pending = true
+        pointer.dragging = false
+        return
+      }
+
+      beginDrag(event)
+    }
+
     const onPointerMove = (event) => {
+      if (pointer.pending) {
+        const dx = event.clientX - pointer.startX
+        const dy = event.clientY - pointer.startY
+        const absX = Math.abs(dx)
+        const absY = Math.abs(dy)
+
+        if (absY > absX && absY > TOUCH_DRAG_THRESHOLD) {
+          pointer.pending = false
+          return
+        }
+
+        if (absX < TOUCH_DRAG_THRESHOLD || absX <= absY) return
+        beginDrag(event)
+      }
+
       if (!pointer.dragging) return
 
       const dx = event.clientX - pointer.lastX
@@ -224,6 +265,7 @@ const SkillCube = () => {
     }
 
     const stopDragging = (event) => {
+      pointer.pending = false
       if (!pointer.dragging) return
       pointer.dragging = false
       stage.classList.remove('isDragging')
