@@ -1,118 +1,103 @@
 import './App.scss';
 import { TypeAnimation } from 'react-type-animation';
 
-import { Header, Footer, Hero } from './components'
+import { Footer, Hero } from './components'
 import { LocationDotSolid } from './Icons';
+
+const PROJECTS = [
+  {
+    title: 'Ramputh Media',
+    description: 'Real Estate Photography & Videography Services',
+    href: 'https://ramputh-media.vercel.app/',
+  },
+  {
+    title: 'Aisya & James - Wedding 2024',
+    description: 'Wedding microsite and digital event experience',
+    href: 'https://wedding2024.vercel.app/',
+  },
+  {
+    title: 'Doculyze',
+    description: 'AI-powered contract risk analysis platform',
+    href: 'https://doculyze.vercel.app/',
+  },
+  {
+    title: 'Lao Christian Fellowship',
+    description: 'Created and donated a website for a local church',
+    href: 'https://www.laochristianfellowship.com/',
+  },
+];
 
 const App = () => {
 
   return (
     <div className="App">
+      <div className="pageAtmosphere" aria-hidden="true"></div>
       <Hero />
 
-    <Header />
+      <section className="aboutSection">
+        <div className="aboutCopy">
+          <p className="sectionEyebrow">About</p>
+          <h2>About Me</h2>
+          <p className="about-me-text">I've been doing Front-End Web development for 12 years now.</p>
 
-    <div className="full-page-container move-up">
-      <div className="left-side-2">
-        <div className="left-side-2-overlay"></div>
-      </div>
+          <TypeAnimation
+            sequence={[
+            `What I work with:`,
+            1200,
+            `Languages & Frameworks: React, TypeScript, JavaScript`,
+            1500,
+            `Languages & Frameworks: HTML/JSX, CSS/SCSS, GraphQL`,
+            1500,
+            `Languages & Frameworks: Next.js, Vue.js, AngularJS, Node.js, PHP`,
+            1600,
+            `Tools: NPM/Yarn/PNPM, Storybook, Jest, Playwright`,
+            1500,
+            `Tools: Jenkins, Spinnaker, GitHub, Bitbucket, Jira, Amplitude, Datadog, Figma`,
+            1600,
+            `Tools: Cursor AI IDE`,
+            1300,
+            `Additional: Micro Frontends (MFE), Server-Driven UI (SDUI)`,
+            1600,
+            `Additional: A/B Testing, CI/CD, AODA compliance, MySQL`,
+            1600,
+            `Additional: Backend for Frontend (BFF)`,
+            1500,
+            ]}
+            speed={50}
+            style={{ fontSize: '16px' }}
+            wrapper="span"
+            repeat={Infinity}
+            className="type-animation"
+          />
 
-      <div className="right-side-2">
-        <h3>About Me</h3>
+          <p className="about-me-text">Some of my hobbies include playing piano, drawing, and photography.</p>
+          <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#f0a433" height="20px" width="20px" /></p>
+        </div>
+      </section>
 
-        <p className="about-me-text">I've been doing Front-End Web development for 12 years now.</p>
-
-        <TypeAnimation
-          sequence={[
-          `What I work with:`,
-          1200,
-          `Languages & Frameworks: React, TypeScript, JavaScript`,
-          1500,
-          `Languages & Frameworks: HTML/JSX, CSS/SCSS, GraphQL`,
-          1500,
-          `Languages & Frameworks: Next.js, Vue.js, AngularJS, Node.js, PHP`,
-          1600,
-          `Tools: NPM/Yarn/PNPM, Storybook, Jest, Playwright`,
-          1500,
-          `Tools: Jenkins, Spinnaker, GitHub, Bitbucket, Jira, Amplitude, Datadog, Figma`,
-          1600,
-          `Tools: Cursor AI IDE`,
-          1300,
-          `Additional: Micro Frontends (MFE), Server-Driven UI (SDUI)`,
-          1600,
-          `Additional: A/B Testing, CI/CD, AODA compliance, MySQL`,
-          1600,
-          `Additional: Backend for Frontend (BFF)`,
-          1500,
-          ]}
-          speed={50} // Custom Speed from 1-99 - Default Speed: 40
-          style={{ fontSize: '16px' }}
-          wrapper="span" // Animation will be rendered as a <span>
-          repeat={Infinity} // Repeat this Animation Sequence infinitely
-          className="type-animation"
-        />
-
-        <p className="about-me-text">Some of my hobbies include playing piano, drawing, and photography.</p>
-
-        <div className="projects-section">
-          <h4>Notable Personal Projects</h4>
-          <ul className="projects-list">
-            <li>
-              <a
-                className="project-link"
-                href="https://ramputh-media.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="project-title">Ramputh Media</span>
-                <span className="project-desc">Real Estate Photography & Videography Services</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="project-link"
-                href="https://wedding2024.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="project-title">Aisya & James - Wedding 2024</span>
-                <span className="project-desc">Wedding microsite and digital event experience</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="project-link"
-                href="https://doculyze.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="project-title">Doculyze</span>
-                <span className="project-desc">AI-powered contract risk analysis platform</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="project-link"
-                href="https://www.laochristianfellowship.com/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="project-title">Lao Christian Fellowship Church Website</span>
-                <span className="project-desc">Created and donated a website for a local church</span>
-              </a>
-            </li>
-          </ul>
+      <section className="projectsSection">
+        <div className="projectsIntro">
+          <p className="sectionEyebrow">Work</p>
+          <h2>Notable personal<br />projects</h2>
         </div>
 
-        <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#202020" height="20px" width="20px" /></p>
+        <div className="projectsGrid">
+          {PROJECTS.map((project) => (
+            <a
+              key={project.title}
+              className="projectCard"
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="project-title">{project.title}</span>
+              <span className="project-desc">{project.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
-          
-      </div>
-
-    </div>
-
-    <Footer />
-
+      <Footer />
     </div>
   );
 }

@@ -7,6 +7,7 @@
 
 body {
   font-family: "Montserrat", sans-serif;
+  background: #090807;
 }
 
 // Media mixins
@@ -38,18 +39,160 @@ $secondaryColor: #17243a;
   background-repeat:no-repeat;
 }
 
-.full-page-container {
-  height: calc( 100vh - 50px);
-  display: flex;
-  position: relative;
+.pageAtmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(214, 92, 42, 0.55), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 92% 8%, rgba(240, 164, 51, 0.38), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 62% 72%, rgba(120, 42, 22, 0.28), transparent 60%),
+    linear-gradient(180deg, #1a0d09 0%, #090807 58%, #070606 100%);
+}
 
-  &.move-up {
-    margin-top: -50px;
+.App {
+  position: relative;
+}
+
+.sectionEyebrow {
+  margin: 0 0 16px;
+  color: rgba(246, 239, 230, 0.58);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.aboutSection {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  padding: 48px 8vw;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+.aboutCopy {
+  max-width: 640px;
+}
+
+.aboutSection h2,
+.projectsIntro h2 {
+  margin: 0;
+  color: #f8f1e8;
+  font-family: "Noto Serif Display", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.about-me-text,
+.type-animation {
+  display: block;
+  margin: 18px 0 0;
+  color: rgba(246, 239, 230, 0.78);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.type-animation {
+  min-height: 3.2em;
+  color: #f0a433;
+  font-weight: 500;
+}
+
+.location {
+  margin: 36px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(246, 239, 230, 0.78);
+  font-size: 14px;
+
+  svg {
+    fill: #f0a433;
+    flex-shrink: 0;
+  }
+}
+
+.projectsSection {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px 64px;
+  align-items: center;
+  min-height: 100vh;
+  padding: 96px 8vw 112px;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 168px;
+  padding: 22px 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+
+  &:hover,
+  &:focus {
+    border-color: rgba(240, 164, 51, 0.38);
+    background: rgba(255, 255, 255, 0.055);
+    transform: translateY(-2px);
+  }
+}
+
+.project-title {
+  color: #f8f1e8;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.project-desc {
+  margin-top: 28px;
+  color: rgba(246, 239, 230, 0.52);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 979px) {
+  .aboutSection {
+    min-height: 60vh;
+    padding: 40px 24px;
   }
 
-  @media($ltDesktop) {
-    height: auto;
-    min-height: calc(100vh - 50px);
+  .projectsSection {
+    min-height: auto;
+    padding: 72px 24px;
+  }
+
+  .projectsSection {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectCard {
+    min-height: 140px;
   }
 }
 
@@ -232,7 +375,9 @@ $secondaryColor: #17243a;
   .left-side-2-overlay {
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgb(255, 255, 255) 100%);
+    background:
+      linear-gradient(90deg, rgba(9, 8, 7, 0.18) 0%, rgba(9, 8, 7, 0.92) 100%),
+      linear-gradient(180deg, rgba(26, 13, 9, 0.35) 0%, rgba(9, 8, 7, 0.55) 100%);
   }
 }
 
@@ -247,10 +392,12 @@ $secondaryColor: #17243a;
   padding: 0 15px 0 100px;
   position: relative;
 
+  background: #090807;
+
   @media($ltDesktop){
     width: 100%;
     height: auto;
-    min-height: calc(100vh - 50px);
+    min-height: 100vh;
     justify-content: flex-start;
     padding: 72px 24px 64px;
     position: relative;
@@ -258,9 +405,9 @@ $secondaryColor: #17243a;
     background-image:
       linear-gradient(
         180deg,
-        rgba(23, 36, 58, 0.92) 0%,
-        rgba(23, 36, 58, 0.88) 45%,
-        rgba(12, 20, 34, 0.94) 100%
+        rgba(9, 8, 7, 0.82) 0%,
+        rgba(9, 8, 7, 0.9) 45%,
+        rgba(9, 8, 7, 0.96) 100%
       ),
       url('./img/toronto-bg.jpg');
     background-size: cover;
@@ -270,30 +417,31 @@ $secondaryColor: #17243a;
 
 
   h3 {
-    font-size: 30px;
+    font-size: 34px;
     margin: 0;
-    text-transform: uppercase;
-    color: #525252;
+    color: #f8f1e8;
     font-family: "Noto Serif Display", serif, sans-serif;
     position: relative;
+    font-weight: 400;
+    letter-spacing: -0.02em;
 
     @media($ltDesktop){
-      color: white;
-      font-size: 28px;
-      letter-spacing: 0.02em;
+      color: #f8f1e8;
+      font-size: 30px;
+      letter-spacing: -0.02em;
     }
 
     &::before {
       content: '';
       border-radius: 5px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       display: block;
-      height: 5px;
-      width: 200px;
+      height: 2px;
+      width: 56px;
       background-color: $mainColor;
 
       @media($ltDesktop){
-        width: 72px;
+        width: 56px;
         margin-bottom: 14px;
       }
     }
@@ -303,10 +451,10 @@ $secondaryColor: #17243a;
     display: block;
     font-size: 16px;
     margin: 5px 10px 0 0;
-    color: #525252;
+    color: rgba(246, 239, 230, 0.78);
 
     @media($ltDesktop){
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(246, 239, 230, 0.82);
       margin: 0;
     }
   }
@@ -324,6 +472,9 @@ $secondaryColor: #17243a;
   }
 
   .type-animation {
+    color: $mainColor;
+    font-weight: 500;
+
     @media($ltDesktop){
       min-height: 3.2em;
       color: $mainColor;
@@ -340,18 +491,19 @@ $secondaryColor: #17243a;
   }
 
   h4 {
-    margin: 0 0 12px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #2f2f2f;
+    margin: 0 0 18px;
+    font-size: 22px;
+    font-weight: 400;
+    color: #f8f1e8;
+    font-family: "Noto Serif Display", serif, sans-serif;
+    letter-spacing: -0.02em;
 
     @media($ltDesktop){
-      color: white;
+      color: #f8f1e8;
       font-family: "Noto Serif Display", serif, sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
       margin: 0 0 18px;
       position: relative;
       line-height: 1.25;
@@ -361,7 +513,7 @@ $secondaryColor: #17243a;
         border-radius: 5px;
         margin-bottom: 12px;
         display: block;
-        height: 4px;
+        height: 2px;
         width: 56px;
         background-color: $mainColor;
       }
@@ -373,77 +525,52 @@ $secondaryColor: #17243a;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 10px;
-
-    @media($ltDesktop){
-      gap: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-    }
+    gap: 0;
+    border-top: 1px solid rgba(246, 239, 230, 0.12);
 
     li {
-      border-radius: 10px;
-      padding: 10px 0;
-      backdrop-filter: blur(2px);
-
-      @media($ltDesktop){
-        border-radius: 0;
-        background: transparent;
-        backdrop-filter: none;
-        padding: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      }
+      border-radius: 0;
+      padding: 0;
+      border-bottom: 1px solid rgba(246, 239, 230, 0.12);
     }
   }
 
   .project-link {
-    display: block;
-    color: #0d1b2f;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    color: #f8f1e8;
+    font-weight: 500;
     text-decoration: none;
     margin: 0;
     line-height: 1.4;
+    padding: 16px 28px 16px 0;
+    position: relative;
+
+    &::after {
+      content: '→';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $mainColor;
+      font-size: 18px;
+      font-weight: 400;
+      transition: transform .2s ease-in-out;
+    }
 
     &:hover,
     &:focus {
-      .project-title {
-        border-bottom-color: transparent;
-      }
-    }
-
-    @media($ltDesktop){
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      width: 100%;
       color: #fff;
-      padding: 16px 28px 16px 0;
-      position: relative;
+
+      .project-title {
+        color: $mainColor;
+      }
 
       &::after {
-        content: '→';
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        color: $mainColor;
-        font-size: 18px;
-        font-weight: 400;
-        transition: transform .2s ease-in-out;
-      }
-
-      &:hover,
-      &:focus {
-        color: #fff;
-
-        .project-title {
-          color: $mainColor;
-          border-bottom-color: transparent;
-        }
-
-        &::after {
-          transform: translate(3px, -50%);
-        }
+        transform: translate(3px, -50%);
       }
     }
   }
@@ -451,30 +578,19 @@ $secondaryColor: #17243a;
   .project-title {
     display: inline;
     color: inherit;
-    border-bottom: 2px solid $mainColor;
-    line-height: 2;
-    transition: border-color .2s ease-in-out, color .2s ease-in-out;
-
-    @media($ltDesktop){
-      border-bottom: none;
-      line-height: 1.35;
-      font-size: 16px;
-    }
+    line-height: 1.35;
+    font-size: 16px;
+    transition: color .2s ease-in-out;
   }
 
   .project-desc {
     display: block;
     font-weight: 400;
     line-height: 1.45;
-    margin-top: 4px;
-    color: #525252;
-
-    @media($ltDesktop){
-      margin-top: 0;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.72);
-      padding-right: 24px;
-    }
+    margin-top: 0;
+    font-size: 14px;
+    color: rgba(246, 239, 230, 0.62);
+    padding-right: 24px;
   }
 
   .location {
@@ -482,14 +598,21 @@ $secondaryColor: #17243a;
     display: flex;
     align-items: center;
     gap: 8px;
+    color: rgba(246, 239, 230, 0.78);
+    font-size: 14px;
+
+    svg {
+      fill: #f0a433;
+      flex-shrink: 0;
+    }
 
     @media($ltDesktop){
       margin-top: 40px;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(246, 239, 230, 0.78);
       font-size: 14px;
 
       svg {
-        fill: white;
+        fill: #f0a433;
         flex-shrink: 0;
       }
     }

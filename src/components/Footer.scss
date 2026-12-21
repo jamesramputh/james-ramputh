@@ -1,47 +1,36 @@
-@import '../App.scss';
-// Media mixins
-$mobile: "max-width: 767px";
-$gtMobile: "min-width: 768px";
+footer {
+  min-height: 64px;
+  padding: 18px 8vw;
+  border-top: 1px solid rgba(246, 239, 230, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  width: 100%;
 
-$ltDesktop: "max-width: 979px";
-$gtTablet: "min-width: 980px";
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px;
+    height: auto;
+  }
 
-$gtDesktop: "min-width: 1200px";
-$ltLarge: "max-width: 1199px";
+  .copyright,
+  .message {
+    color: rgba(246, 239, 230, 0.62);
+    font-weight: 400;
+    font-size: 13px;
+  }
 
-$normal: "min-width: 980px) and (max-width: 1199px";
-
-$small: "min-width: 768px) and (max-width: 979px";
-
-$large: "min-width: 1200px";
-
-footer{
-    height: 50px;
-    padding: 0 20px;
-    border-top: solid 2px rgba($secondaryColor, 0.6);
+  .message {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: white;
-    width: 100%;
 
-    @media($mobile){
-      flex-direction: column;
-      padding: 20px;
-      height: auto;
-    }
-    .copyright{
-      color: #525252;
-      font-weight: 300;
-    }
-    .message{
-      display: flex;
-      align-items: center;
-      color: #525252;
-
-      svg {
-        margin: 0 7px;
-        fill: $secondaryColor;
-      }
+    svg {
+      margin: 0 7px;
+      fill: #f0a433;
     }
   }
+}

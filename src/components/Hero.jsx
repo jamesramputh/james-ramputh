@@ -1,20 +1,36 @@
 import React from 'react'
+import { Github, Linkedin } from '../Icons'
+import { SkillCube } from './SkillCube'
 import "./Hero.scss"
 
 const Hero = () => {
   return (
-    <section className="heroContainer">
-      <div className="heroContent">
-        <div className="bubble">
-          <span>Front-End Engineering</span> | <span>UX Design</span>
+    <>
+      <section className="heroContainer">
+        <div className="heroVisual">
+          <SkillCube />
         </div>
 
-        <h1>JAMES RAMPUTH</h1>
-        <p>Front End Software Engineer</p>
-      </div>
+        <div className="heroContent">
+          <p className="heroEyebrow">Front-End Engineering · UX Design</p>
+          <h1>James<br />Ramputh</h1>
+          <p className="heroRole">Front End Software Engineer</p>
+        </div>
+      </section>
 
-      <div className="heroImage" aria-hidden="true"></div>
-    </section>
+      <div className="heroNavWrap">
+        <nav className="heroNav" aria-label="Social links">
+          <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/jamesramputh" title="My LinkedIn">
+            LinkedIn
+            <Linkedin width="16px" height="16px" />
+          </a>
+          <a target="_blank" rel="noreferrer" href="https://github.com/jamesramputh" title="My Github">
+            GitHub
+            <Github width="16px" height="16px" />
+          </a>
+        </nav>
+      </div>
+    </>
   )
 }
 
