@@ -136,6 +136,10 @@ const SkillCube = () => {
       const opacityFade = isMobile ? 0.78 : 0.62
       const spinX = rotation.x * (1 - progress * 0.72)
       const spinY = rotation.y
+      const theme = getComputedStyle(document.documentElement)
+      const chipRgb = theme.getPropertyValue('--chip-rgb').trim()
+      const borderRgb = theme.getPropertyValue('--chip-border-rgb').trim()
+      const glowRgb = theme.getPropertyValue('--glow-rgb').trim()
 
       stage.classList.toggle('isExploded', progress > 0.08)
       cube.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) rotateX(${spinX}deg) rotateY(${spinY}deg) scale(${cubeScale})`
@@ -173,9 +177,9 @@ const SkillCube = () => {
           inner.style.fontSize = `${12 + progress * fontBoost}px`
           inner.style.padding = `${6 * (1 - progress)}px ${10 * (1 - progress)}px`
           inner.style.background = `rgba(16, 10, 8, ${0.55 * (1 - progress)})`
-          inner.style.borderColor = `rgba(240, 184, 106, ${0.28 * (1 - progress)})`
-          inner.style.color = `rgba(246, 215, 164, ${0.95 - progress * 0.74})`
-          inner.style.boxShadow = progress > 0.35 ? 'none' : '0 0 18px rgba(214, 92, 42, 0.16)'
+          inner.style.borderColor = `rgba(${borderRgb}, ${0.28 * (1 - progress)})`
+          inner.style.color = `rgba(${chipRgb}, ${0.95 - progress * 0.74})`
+          inner.style.boxShadow = progress > 0.35 ? 'none' : `0 0 18px rgba(${glowRgb}, 0.16)`
         }
       })
     }

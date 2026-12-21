@@ -1,6 +1,7 @@
 {
   "short_name": "James Ramputh",
-  "name": "James Ramputh - Front-End Engineer",
+  "name": "James Ramputh | Front-End Software Engineer",
+  "description": "Portfolio of James Ramputh, a front-end software engineer in Toronto.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#090807",
-  "background_color": "#090807"
+  "theme_color": "#07090c",
+  "background_color": "#07090c"
 }

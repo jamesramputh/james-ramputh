@@ -5,9 +5,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Display');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat');
 
+:root {
+  --glow-rgb: 78, 156, 204;
+  --glow-soft-rgb: 142, 206, 232;
+  --glow-deep-rgb: 28, 68, 102;
+  --accent: #8ec8e8;
+  --accent-rgb: 142, 200, 232;
+  --chip-rgb: 214, 236, 246;
+  --chip-border-rgb: 142, 200, 232;
+  --page-top: #081018;
+  --page-mid: #07090c;
+  --page-bottom: #06080a;
+}
+
 body {
   font-family: "Montserrat", sans-serif;
-  background: #090807;
+  background: var(--page-mid);
 }
 
 // Media mixins
@@ -28,7 +41,7 @@ $small: "min-width: 768px) and (max-width: 979px";
 $large: "min-width: 1200px";
 
 
-$mainColor:  #f0a433;
+$mainColor:  var(--accent);
 $secondaryColor: #17243a;
 
 @mixin image($filename_sans_ext, $ext, $background_size){
@@ -45,10 +58,10 @@ $secondaryColor: #17243a;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(214, 92, 42, 0.55), transparent 58%),
-    radial-gradient(ellipse 50% 45% at 92% 8%, rgba(240, 164, 51, 0.38), transparent 52%),
-    radial-gradient(ellipse 45% 40% at 62% 72%, rgba(120, 42, 22, 0.28), transparent 60%),
-    linear-gradient(180deg, #1a0d09 0%, #090807 58%, #070606 100%);
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(var(--glow-rgb), 0.55), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 92% 8%, rgba(var(--glow-soft-rgb), 0.38), transparent 52%),
+    radial-gradient(ellipse 45% 40% at 62% 72%, rgba(var(--glow-deep-rgb), 0.28), transparent 60%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 58%, var(--page-bottom) 100%);
 }
 
 .App {
@@ -99,7 +112,7 @@ $secondaryColor: #17243a;
 
 .type-animation {
   min-height: 3.2em;
-  color: #f0a433;
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -112,7 +125,7 @@ $secondaryColor: #17243a;
   font-size: 14px;
 
   svg {
-    fill: #f0a433;
+    fill: var(--accent);
     flex-shrink: 0;
   }
 }
@@ -149,7 +162,7 @@ $secondaryColor: #17243a;
 
   &:hover,
   &:focus {
-    border-color: rgba(240, 164, 51, 0.38);
+    border-color: rgba(var(--accent-rgb), 0.38);
     background: rgba(255, 255, 255, 0.055);
     transform: translateY(-2px);
   }
@@ -602,7 +615,7 @@ $secondaryColor: #17243a;
     font-size: 14px;
 
     svg {
-      fill: #f0a433;
+      fill: var(--accent);
       flex-shrink: 0;
     }
 
@@ -612,7 +625,7 @@ $secondaryColor: #17243a;
       font-size: 14px;
 
       svg {
-        fill: #f0a433;
+        fill: var(--accent);
         flex-shrink: 0;
       }
     }

@@ -25,6 +25,11 @@ const PROJECTS = [
     description: 'Created and donated a website for a local church',
     href: 'https://www.laochristianfellowship.com/',
   },
+  {
+    title: 'Brian Burke',
+    description: 'Keynote speaker site for the Hockey Hall of Fame NHL executive',
+    href: 'https://brian-burke-delta.vercel.app/',
+  },
 ];
 
 const App = () => {
@@ -71,7 +76,7 @@ const App = () => {
           />
 
           <p className="about-me-text">Some of my hobbies include playing piano, drawing, and photography.</p>
-          <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#f0a433" height="20px" width="20px" /></p>
+          <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#8ec8e8" height="20px" width="20px" /></p>
         </div>
       </section>
 
