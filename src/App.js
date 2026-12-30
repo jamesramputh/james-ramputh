@@ -28,7 +28,7 @@ const PROJECTS = [
   {
     title: 'Brian Burke',
     description: 'Keynote speaker site for the Hockey Hall of Fame NHL executive',
-    href: 'https://brian-burke-delta.vercel.app/',
+    href: 'https://thebrianburke.com/',
   },
 ];
 
