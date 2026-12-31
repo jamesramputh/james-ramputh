@@ -1,7 +1,8 @@
+import { useCallback, useState } from 'react';
 import './App.scss';
 import { TypeAnimation } from 'react-type-animation';
 
-import { Footer, Hero } from './components'
+import { Footer, Hero, IntroLoader } from './components'
 import { LocationDotSolid } from './Icons';
 
 const PROJECTS = [
@@ -33,9 +34,12 @@ const PROJECTS = [
 ];
 
 const App = () => {
+  const [showIntro, setShowIntro] = useState(true)
+  const hideIntro = useCallback(() => setShowIntro(false), [])
 
   return (
     <div className="App">
+      {showIntro && <IntroLoader onComplete={hideIntro} />}
       <div className="pageAtmosphere" aria-hidden="true"></div>
       <Hero />
 
@@ -78,6 +82,7 @@ const App = () => {
           <p className="about-me-text">Some of my hobbies include playing piano, drawing, and photography.</p>
           <p className="location">Currently based in Toronto, ON <LocationDotSolid fill="#8ec8e8" height="20px" width="20px" /></p>
         </div>
+        {/* <ChipTrace /> */}
       </section>
 
       <section className="projectsSection">

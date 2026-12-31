@@ -21,9 +21,15 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100vh;
-  max-width: 560px;
-  padding: 72px 24px 140px 8vw;
+  width: 100%;
+  padding: 72px max(8vw, calc((100% - var(--content-max)) / 2)) 140px;
   pointer-events: none;
+}
+
+.heroEyebrow,
+.heroContent h1,
+.heroRole {
+  max-width: 560px;
 }
 
 .heroEyebrow {
@@ -39,9 +45,19 @@
   font-family: "Noto Serif Display", serif;
   font-size: clamp(56px, 8vw, 104px);
   font-weight: 400;
-  line-height: 0.92;
+  line-height: 1;
   letter-spacing: -0.03em;
   color: #f8f1e8;
+}
+
+.heroPortrait {
+  display: block;
+  width: min(330px, 30vw);
+  aspect-ratio: 600 / 800;
+  object-fit: contain;
+  height: auto;
+  margin: 0 0 22px;
+  pointer-events: none;
 }
 
 .heroRole {
@@ -121,9 +137,13 @@
 
   .heroContent {
     min-height: auto;
-    max-width: none;
-    padding: 88px 24px 24px;
+    padding: 72px 24px 16px;
     order: 1;
+  }
+
+  .heroPortrait {
+    width: min(200px, 28vw);
+    margin: 0 0 16px;
   }
 
   .heroNavWrap {
@@ -132,11 +152,30 @@
 }
 
 @media screen and (max-width: 767px) {
+  .heroPortrait {
+    width: min(164px, 44vw);
+  }
+
   .heroContent h1 {
     font-size: 52px;
   }
 
   .heroRole {
     font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 767px) and (max-height: 740px) {
+  .heroContent {
+    padding-top: 64px;
+  }
+
+  .heroPortrait {
+    width: min(118px, 32vw);
+    margin: 0 0 12px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 14px;
   }
 }

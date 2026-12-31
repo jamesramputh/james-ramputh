@@ -32,13 +32,21 @@ const SKILLS = [
 ]
 
 const GRID = 3
+const CONTENT_MAX = 1200
 const AUTO_ROTATE_Y = 0.12
 const DRAG_SENSITIVITY = 0.38
 const INERTIA_DECAY = 0.94
 const MIN_INERTIA = 0.02
 const TOUCH_DRAG_THRESHOLD = 10
+const BINARY = '01'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+const getLayoutWidth = () => {
+  const viewport = window.innerWidth
+  const gutter = Math.max(viewport * 0.08, (viewport - CONTENT_MAX) / 2)
+  return Math.max(viewport - gutter * 2, 1)
+}
 
 const smoothstep = (value) => value * value * (3 - 2 * value)
 
@@ -48,6 +56,14 @@ const getScrollProgress = () => {
 }
 
 const toRadians = (degrees) => (degrees * Math.PI) / 180
+
+const randomBit = () => BINARY[Math.floor(Math.random() * BINARY.length)]
+
+const scrambleLabel = (label) =>
+  label
+    .split('')
+    .map((char) => (char === ' ' || char === '/' || char === '.' || char === '-' ? char : randomBit()))
+    .join('')
 
 const buildLattice = (spacing) => {
   const offset = ((GRID - 1) / 2) * spacing
@@ -70,6 +86,23 @@ const buildLattice = (spacing) => {
   return nodes
 }
 
+const buildEdges = () => {
+  const edges = []
+
+  for (let z = 0; z < GRID; z += 1) {
+    for (let y = 0; y < GRID; y += 1) {
+      for (let x = 0; x < GRID; x += 1) {
+        const index = z * GRID * GRID + y * GRID + x
+        if (x < GRID - 1) edges.push({ a: index, b: index + 1, axis: 'x' })
+        if (y < GRID - 1) edges.push({ a: index, b: index + GRID, axis: 'y' })
+        if (z < GRID - 1) edges.push({ a: index, b: index + GRID * GRID, axis: 'z' })
+      }
+    }
+  }
+
+  return edges
+}
+
 const projectDepth = (point, rotateX, rotateY) => {
   const rx = toRadians(rotateX)
   const ry = toRadians(rotateY)
@@ -89,7 +122,9 @@ const SkillCube = () => {
   const stageRef = useRef(null)
   const cubeRef = useRef(null)
   const nodeRefs = useRef([])
+  const edgeRefs = useRef([])
   const nodes = useMemo(() => buildLattice(96), [])
+  const edges = useMemo(() => buildEdges(), [])
 
   useEffect(() => {
     const stage = stageRef.current
@@ -108,8 +143,10 @@ const SkillCube = () => {
       startX: 0,
       startY: 0,
     }
+    const decodeUntil = new Map()
     let frameId = 0
     let spacing = 96
+    let lastDecode = 0
 
     const applyLayout = () => {
       const width = stage.clientWidth
@@ -125,24 +162,30 @@ const SkillCube = () => {
       })
     }
 
-    const render = () => {
+    const render = (now) => {
       const progress = reduceMotion ? 0 : smoothstep(getScrollProgress())
       const explode = 1 + progress * 2.5
-      const cubeScale = 1 + progress * 0.28
       const isMobile = window.innerWidth < 980
-      const offsetX = isMobile ? 0 : window.innerWidth * 0.16 * (1 - progress)
-      const offsetY = isMobile ? window.innerHeight * 0.18 * (1 - progress) : 0
-      const fontBoost = isMobile ? 22 : 46
-      const opacityFade = isMobile ? 0.78 : 0.62
+      const offsetX = isMobile ? 0 : (getLayoutWidth() / 0.84) * 0.16 * (1 - progress)
+      const heroContentHeight = document.querySelector('.heroContent')?.offsetHeight || 0
+      const mobileCubeCenter = Math.max(window.innerHeight * 0.7, heroContentHeight + 180)
+      const offsetY = isMobile ? (mobileCubeCenter - window.innerHeight / 2) * (1 - progress) : 0
+      const opacityFade = 1
       const spinX = rotation.x * (1 - progress * 0.72)
       const spinY = rotation.y
       const theme = getComputedStyle(document.documentElement)
       const chipRgb = theme.getPropertyValue('--chip-rgb').trim()
-      const borderRgb = theme.getPropertyValue('--chip-border-rgb').trim()
-      const glowRgb = theme.getPropertyValue('--glow-rgb').trim()
+      const exploded = progress > 0.08
+      const explodeScale = 1 + progress * (isMobile ? 1.55 : 2.35)
 
-      stage.classList.toggle('isExploded', progress > 0.08)
-      cube.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) rotateX(${spinX}deg) rotateY(${spinY}deg) scale(${cubeScale})`
+      stage.classList.toggle('isExploded', exploded)
+      cube.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) rotateX(${spinX}deg) rotateY(${spinY}deg)`
+
+      if (!reduceMotion && now - lastDecode > 90) {
+        lastDecode = now
+        const index = Math.floor(Math.random() * nodes.length)
+        decodeUntil.set(index, now + 420 + Math.random() * 380)
+      }
 
       const depths = nodes.map((_, index) => {
         const element = nodeRefs.current[index]
@@ -158,7 +201,7 @@ const SkillCube = () => {
       const maxZ = Math.max(...depths)
       const range = Math.max(maxZ - minZ, 1)
 
-      nodes.forEach((_, index) => {
+      nodes.forEach((node, index) => {
         const element = nodeRefs.current[index]
         if (!element) return
 
@@ -166,25 +209,46 @@ const SkillCube = () => {
         const y = Number(element.dataset.y || 0) * explode
         const z = Number(element.dataset.z || 0) * explode
         const depth = (depths[index] - minZ) / range
-        const scale = 0.82 + depth * 0.28
+        const scale = (0.82 + depth * 0.28) * explodeScale
         const inner = element.firstElementChild
+        const label = element.querySelector('.skillLabel')
+        const decoding = (decodeUntil.get(index) || 0) > now
 
         element.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${-spinY}deg) rotateX(${-spinX}deg) scale(${scale})`
         element.style.opacity = String((0.42 + depth * 0.58) * (1 - progress * opacityFade))
         element.style.zIndex = String(Math.round(depth * 100))
 
-        if (inner) {
-          inner.style.fontSize = `${12 + progress * fontBoost}px`
-          inner.style.padding = `${6 * (1 - progress)}px ${10 * (1 - progress)}px`
-          inner.style.background = `rgba(16, 10, 8, ${0.55 * (1 - progress)})`
-          inner.style.borderColor = `rgba(${borderRgb}, ${0.28 * (1 - progress)})`
-          inner.style.color = `rgba(${chipRgb}, ${0.95 - progress * 0.74})`
-          inner.style.boxShadow = progress > 0.35 ? 'none' : `0 0 18px rgba(${glowRgb}, 0.16)`
+        if (label) {
+          label.textContent = decoding ? scrambleLabel(node.label) : node.label
         }
+
+        if (inner) {
+          inner.style.color = decoding
+            ? `rgba(${chipRgb}, 0.98)`
+            : `rgba(${chipRgb}, 0.95)`
+        }
+      })
+
+      edges.forEach((edge, index) => {
+        const element = edgeRefs.current[index]
+        const start = nodeRefs.current[edge.a]
+        if (!element || !start) return
+
+        const x = Number(start.dataset.x || 0) * explode
+        const y = Number(start.dataset.y || 0) * explode
+        const z = Number(start.dataset.z || 0) * explode
+        const length = spacing * explode
+        const depth = ((depths[edge.a] + depths[edge.b]) / 2 - minZ) / range
+        const rotationForAxis =
+          edge.axis === 'y' ? 'rotateZ(90deg)' : edge.axis === 'z' ? 'rotateY(-90deg)' : ''
+
+        element.style.width = `${length}px`
+        element.style.transform = `translate3d(${x}px, ${y}px, ${z}px) ${rotationForAxis}`
+        element.style.opacity = exploded ? '0' : String(0.18 + depth * 0.42)
       })
     }
 
-    const tick = () => {
+    const tick = (now) => {
       const progress = reduceMotion ? 0 : getScrollProgress()
 
       if (!pointer.dragging) {
@@ -204,7 +268,7 @@ const SkillCube = () => {
         }
       }
 
-      render()
+      render(now)
       frameId = window.requestAnimationFrame(tick)
     }
 
@@ -292,7 +356,7 @@ const SkillCube = () => {
     }
 
     applyLayout()
-    render()
+    render(0)
     frameId = window.requestAnimationFrame(tick)
 
     const resizeObserver = new ResizeObserver(() => {
@@ -315,7 +379,7 @@ const SkillCube = () => {
       stage.removeEventListener('pointercancel', stopDragging)
       stage.removeEventListener('keydown', onKeyDown)
     }
-  }, [nodes])
+  }, [edges, nodes])
 
   return (
     <div
@@ -326,6 +390,17 @@ const SkillCube = () => {
       aria-label="Interactive 3D cube of skills. Drag or use arrow keys to rotate."
     >
       <div ref={cubeRef} className="skillCube">
+        {edges.map((edge, index) => (
+          <span
+            key={`${edge.a}-${edge.b}`}
+            ref={(element) => {
+              edgeRefs.current[index] = element
+            }}
+            className="skillEdge"
+            aria-hidden="true"
+          />
+        ))}
+
         {nodes.map((node, index) => (
           <span
             key={node.label}
@@ -338,7 +413,7 @@ const SkillCube = () => {
             data-z={node.z}
           >
             <span className="skillNodeInner" style={{ animationDelay: `${(index % 9) * 0.18}s` }}>
-              {node.label}
+              <span className="skillLabel">{node.label}</span>
             </span>
           </span>
         ))}

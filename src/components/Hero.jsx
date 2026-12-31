@@ -1,5 +1,6 @@
 import React from 'react'
 import { Github, Linkedin } from '../Icons'
+import matrixPortrait from '../img/matrix_portrait.svg'
 import { SkillCube } from './SkillCube'
 import "./Hero.scss"
 
@@ -12,6 +13,11 @@ const Hero = () => {
         </div>
 
         <div className="heroContent">
+          <img
+            className="heroPortrait"
+            src={matrixPortrait}
+            alt="Matrix-style portrait of James Ramputh"
+          />
           <p className="heroEyebrow">Front-End Engineering · UX Design</p>
           <h1>James<br />Ramputh</h1>
           <p className="heroRole">Front End Software Engineer</p>

@@ -1,0 +1,270 @@
+.chipTrace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  pointer-events: none;
+}
+
+.chipTraceSvg {
+  width: min(100%, 440px);
+  height: auto;
+  overflow: visible;
+}
+
+.chipPoint,
+.chipDraw,
+.chipBit {
+  opacity: 0;
+}
+
+.chipDraw {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.46);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 240);
+  stroke-dashoffset: var(--len, 240);
+}
+
+.chipBody {
+  stroke: rgba(var(--accent-rgb), 0.55);
+  stroke-width: 2.6;
+}
+
+.chipDie {
+  stroke: rgba(var(--glow-soft-rgb), 0.5);
+}
+
+.chipPin,
+.chipLead {
+  stroke: rgba(var(--accent-rgb), 0.38);
+  stroke-width: 1.8;
+}
+
+.chipPoint {
+  fill: rgba(var(--accent-rgb), 0.7);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chipBit {
+  fill: rgba(var(--accent-rgb), 0.48);
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.chipTrace.isActive .chipPoint {
+  animation: chipPoint 10s ease-in-out infinite;
+}
+
+.chipTrace.isActive .chipBody {
+  animation: chipDrawBody 10s ease-in-out infinite;
+}
+
+.chipTrace.isActive .chipDie {
+  animation: chipDrawDie 10s ease-in-out infinite;
+}
+
+.chipTrace.isActive .chipPin {
+  animation: chipDrawPin 10s ease-in-out infinite;
+}
+
+.chipTrace.isActive .chipLead {
+  animation: chipDrawLead 10s ease-in-out infinite;
+}
+
+.chipTrace.isActive .chipBit {
+  animation: chipBitIn 10s ease-in-out infinite;
+}
+
+@keyframes chipPoint {
+  0%,
+  3% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  8% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  16% {
+    opacity: 0.28;
+    transform: scale(1.8);
+  }
+
+  88% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes chipDrawBody {
+  0%,
+  8% {
+    opacity: 0;
+    stroke-dashoffset: var(--len, 240);
+  }
+
+  14% {
+    opacity: 0.9;
+  }
+
+  34% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+
+  88% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chipDrawDie {
+  0%,
+  28% {
+    opacity: 0;
+    stroke-dashoffset: var(--len, 160);
+  }
+
+  34% {
+    opacity: 0.85;
+  }
+
+  48% {
+    opacity: 0.85;
+    stroke-dashoffset: 0;
+  }
+
+  88% {
+    opacity: 0.85;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chipDrawPin {
+  0%,
+  36% {
+    opacity: 0;
+    stroke-dashoffset: var(--len, 40);
+  }
+
+  42% {
+    opacity: 0.8;
+  }
+
+  54% {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+  }
+
+  88% {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chipDrawLead {
+  0%,
+  48% {
+    opacity: 0;
+    stroke-dashoffset: var(--len, 120);
+  }
+
+  54% {
+    opacity: 0.75;
+  }
+
+  70% {
+    opacity: 0.75;
+    stroke-dashoffset: 0;
+  }
+
+  88% {
+    opacity: 0.75;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chipBitIn {
+  0%,
+  66% {
+    opacity: 0;
+  }
+
+  76% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chipPoint,
+  .chipDraw,
+  .chipBit,
+  .chipTrace.isActive .chipPoint,
+  .chipTrace.isActive .chipBody,
+  .chipTrace.isActive .chipDie,
+  .chipTrace.isActive .chipPin,
+  .chipTrace.isActive .chipLead,
+  .chipTrace.isActive .chipBit {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+
+  .chipPoint {
+    opacity: 0.28;
+  }
+}
+
+@media screen and (max-width: 979px) {
+  .chipTrace {
+    min-height: 220px;
+    margin-top: 12px;
+  }
+
+  .chipTraceSvg {
+    width: min(100%, 340px);
+  }
+}

@@ -16,6 +16,7 @@
   --page-top: #081018;
   --page-mid: #07090c;
   --page-bottom: #06080a;
+  --content-max: 1200px;
 }
 
 body {
@@ -78,9 +79,11 @@ $secondaryColor: #17243a;
 
 .aboutSection {
   min-height: 60vh;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(300px, 1.1fr);
+  gap: 32px 48px;
   align-items: center;
-  padding: 48px 8vw;
+  padding: 48px max(8vw, calc((100% - var(--content-max)) / 2));
   position: relative;
   z-index: 2;
   background: transparent;
@@ -136,7 +139,7 @@ $secondaryColor: #17243a;
   gap: 48px 64px;
   align-items: center;
   min-height: 100vh;
-  padding: 96px 8vw 112px;
+  padding: 96px max(8vw, calc((100% - var(--content-max)) / 2)) 112px;
   position: relative;
   z-index: 2;
   background: transparent;
@@ -185,6 +188,7 @@ $secondaryColor: #17243a;
 @media (max-width: 979px) {
   .aboutSection {
     min-height: 60vh;
+    grid-template-columns: 1fr;
     padding: 40px 24px;
   }
 
