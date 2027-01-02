@@ -1,6 +1,5 @@
 import React from 'react'
 import { Github, Linkedin } from '../Icons'
-import matrixPortrait from '../img/matrix_portrait.svg'
 import { SkillCube } from './SkillCube'
 import "./Hero.scss"
 
